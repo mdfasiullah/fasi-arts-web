@@ -1,0 +1,32 @@
+name: CI — Customer Web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: "file:./data/ci.db"
+      ADMIN_USERNAME: "ci-admin"
+      ADMIN_PASSWORD: "ci-only-not-a-secret"
+      SESSION_SECRET: "ci-only-session-secret-not-for-production"
+      REVALIDATE_SECRET: "ci-only-revalidate-secret-not-for-production"
+      ADMIN_PHONE: "919876543210"
+      ADMIN_OTP_DEV_MODE: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
