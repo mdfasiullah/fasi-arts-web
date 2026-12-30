@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Environment variables (NEVER commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# Local SQLite database files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+data/*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# User-uploaded media (keep directory tracked via .gitkeep)
+storage/uploads/*
+!storage/uploads/.gitkeep
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Local logs / QA artifacts
+npm-debug.log*
+server*.log
+server*.err
+test-results/
+.playwright-mcp/
+.snapshots/
+qa_check.js
+
+# OS / editor
+.DS_Store
+Thumbs.db
+tsconfig.tsbuildinfo
+
+# Private admin portal lives in its own repo — NEVER publish with customer site
+admin-portal/

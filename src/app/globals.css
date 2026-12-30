@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-body: var(--font-spartan), system-ui, sans-serif;
+
+  /* ─── Fasi Arts Liquid Glass Palette ─────────────────────────────────────── */
+  --color-ink: #c11e20; /* Titles — bold red */
+  --color-blush: #d26d6f; /* Subtitles — soft rose */
+  --color-abyss: #131313; /* Background base */
+  --color-slate-deep: #394249; /* Background secondary */
+  --color-silver: #d2cdbc; /* Layouts / body text */
+  --color-silver-dim: #8d8a85; /* Muted silver */
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #131313;
+  color: #d2cdbc;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #131313;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 85% -5%, rgba(57, 66, 73, 0.55), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 8% 105%, rgba(57, 66, 73, 0.5), transparent 60%),
+    radial-gradient(ellipse 35% 30% at 50% 45%, rgba(193, 30, 32, 0.06), transparent 70%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* ─── Liquid Glass Surfaces ────────────────────────────────────────────────── */
+
+.glass {
+  background: linear-gradient(
+    150deg,
+    rgba(210, 205, 203, 0.09),
+    rgba(210, 205, 203, 0.03) 45%,
+    rgba(57, 66, 73, 0.12)
+  );
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(210, 205, 203, 0.16);
+  box-shadow:
+    0 24px 48px -24px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-soft {
+  background: linear-gradient(
+    150deg,
+    rgba(210, 205, 203, 0.055),
+    rgba(210, 205, 203, 0.02) 50%,
+    rgba(57, 66, 73, 0.1)
+  );
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgba(210, 205, 203, 0.11);
+  box-shadow: 0 16px 40px -22px rgba(0, 0, 0, 0.6);
+}
+
+.glass-red {
+  background: linear-gradient(
+    150deg,
+    rgba(193, 30, 32, 0.16),
+    rgba(193, 30, 32, 0.05) 55%,
+    rgba(57, 66, 73, 0.14)
+  );
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(193, 30, 32, 0.35);
+  box-shadow:
+    0 24px 48px -20px rgba(193, 30, 32, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Glass edge highlight — the "liquid" specular line */
+.glass-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(210, 205, 203, 0.04) 35%,
+    rgba(210, 205, 203, 0.0) 60%,
+    rgba(210, 205, 203, 0.14)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ─── Motion ───────────────────────────────────────────────────────────────── */
+
+@keyframes liquid-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-rise {
+  animation: liquid-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.09),
+    transparent
+  );
+  animation: sheen 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 24px -6px rgba(193, 30, 32, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 42px -4px rgba(193, 30, 32, 0.75);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.6s ease-in-out infinite;
+}
+
+/* ─── Controls ─────────────────────────────────────────────────────────────── */
+
+.field {
+  width: 100%;
+  border: 1px solid rgba(210, 205, 203, 0.18);
+  background: rgba(19, 19, 19, 0.55);
+  color: #d2cdbc;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.field::placeholder {
+  color: rgba(210, 205, 203, 0.4);
+}
+
+.field:focus {
+  border-color: rgba(210, 109, 111, 0.7);
+  box-shadow: 0 0 0 3px rgba(210, 109, 111, 0.14);
+}
+
+select.field option {
+  background: #131313;
+  color: #d2cdbc;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #131313;
+}
+::-webkit-scrollbar-thumb {
+  background: #394249;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d26d6f;
+}
+
+::selection {
+  background: rgba(193, 30, 32, 0.55);
+  color: #ffffff;
+}
