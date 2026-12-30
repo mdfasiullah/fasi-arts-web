@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { put } from "@vercel/blob";
 import { checkRateLimit, detectImageMimeFromBytes, getClientIp, verifySameOrigin } from "@/lib/security";
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB per feedback photo
@@ -45,15 +46,38 @@ export async function POST(request: Request) {
   }
 
   const filename = `${crypto.randomUUID()}.webp`;
+  let webpBuf: Buffer;
   try {
-    await fs.mkdir(UPLOAD_DIR, { recursive: true });
-    await sharp(rawBuf)
+    webpBuf = await sharp(rawBuf)
       .rotate()
       .resize(1400, 1400, { fit: "inside", withoutEnlargement: true })
       .webp({ quality: 82 })
-      .toFile(path.join(UPLOAD_DIR, filename));
+      .toBuffer();
   } catch {
     return NextResponse.json({ error: "Could not process image" }, { status: 422 });
+  }
+
+  // On serverless hosts (Vercel), persist to Vercel Blob when configured so
+  // feedback photos survive across instances and deployments.
+  const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
+  if (blobToken) {
+    try {
+      const blob = await put(`reviews/${filename}`, webpBuf, {
+        access: "public",
+        contentType: "image/webp",
+        token: blobToken,
+      });
+      return NextResponse.json({ imageUrl: blob.url }, { status: 201 });
+    } catch {
+      return NextResponse.json({ error: "Cloud upload failed" }, { status: 502 });
+    }
+  }
+
+  try {
+    await fs.mkdir(UPLOAD_DIR, { recursive: true });
+    await fs.writeFile(path.join(UPLOAD_DIR, filename), webpBuf);
+  } catch {
+    return NextResponse.json({ error: "Could not save image" }, { status: 500 });
   }
 
   return NextResponse.json({ imageUrl: `/api/media/${filename}` }, { status: 201 });
